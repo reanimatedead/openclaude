@@ -10,14 +10,16 @@
  * claude-in-chrome), use src/skills/bundled/ instead.
  *
  * To add a new built-in plugin:
- * 1. Import registerBuiltinPlugin from '../builtinPlugins.js'
- * 2. Call registerBuiltinPlugin() with the plugin definition here
+ * 1. Create a new file in src/plugins/bundled/ (e.g., myPlugin.ts)
+ * 2. Export a register function that calls registerBuiltinPlugin()
+ * 3. Import and call that function here
  */
+
+import { registerClaudeMemPlugin } from './claudeMem.js'
 
 /**
  * Initialize built-in plugins. Called during CLI startup.
  */
 export function initBuiltinPlugins(): void {
-  // No built-in plugins registered yet — this is the scaffolding for
-  // migrating bundled skills that should be user-toggleable.
+  registerClaudeMemPlugin()
 }
